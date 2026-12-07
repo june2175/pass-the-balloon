@@ -11,7 +11,7 @@
 html,body,#root{height:100%}
 #root{display:flex;align-items:center;justify-content:center;background:#0b0a26}
 body{background:var(--navy);color:#fff;font-family:"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif;overflow:hidden}
-.app{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));container-type:size;flex:none;display:flex;flex-direction:column;background:radial-gradient(circle at 20% 10%,#4c1d95 0,transparent 45%),radial-gradient(circle at 85% 90%,#be185d55 0,transparent 45%),linear-gradient(160deg,var(--navy),var(--navy2));position:relative;overflow:hidden}
+.app{width:min(100vw,calc(100vh*29.7/21));height:min(100vh,calc(100vw*21/29.7));container-type:size;flex:none;display:flex;flex-direction:column;background:radial-gradient(circle at 20% 10%,#4c1d95 0,transparent 45%),radial-gradient(circle at 85% 90%,#be185d55 0,transparent 45%),linear-gradient(160deg,var(--navy),var(--navy2));position:relative;overflow:hidden}
 .app.shake{animation:shake .12s infinite}
 @keyframes shake{0%{transform:translate(8px,-6px)}25%{transform:translate(-9px,5px)}50%{transform:translate(6px,8px)}75%{transform:translate(-7px,-7px)}100%{transform:translate(8px,-6px)}}
 .dots{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffffff18 2px,transparent 3px);background-size:46px 46px}
@@ -20,13 +20,13 @@ body{background:var(--navy);color:#fff;font-family:"Baloo 2","Nunito","Trebuchet
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.go{background:linear-gradient(90deg,var(--coral),#ff9a3c)}
 .btn.yes{background:#16a34a}.btn.no{background:#dc2626}.btn.yel{background:var(--yellow);color:#2b1b00}.btn.ghost{background:#ffffff22}
-.btn.big{font-size:clamp(12px,3cqw,44px);padding:.5em 1.6em}
+.btn.big{font-size:clamp(14px,2.3cqw,36px);padding:.4em 1.4em}
 .top{display:flex;justify-content:space-between;align-items:center;padding:1cqh 2cqw;gap:1cqw;z-index:5}
 .pill{background:#ffffff1f;border:2px solid #ffffff33;border-radius:999px;padding:.2em .9em;font-weight:800;font-size:clamp(9px,2cqw,30px)}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2cqh;z-index:2;padding:0 4cqw}
-h1{font-size:clamp(22px,9cqw,140px);line-height:.9;font-weight:800;background:linear-gradient(90deg,var(--yellow),var(--coral),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #0006)}
-h2{font-size:clamp(11px,3.4cqw,52px);color:var(--pink);letter-spacing:.2em;font-weight:800}
-.sub{font-size:clamp(9px,2cqw,30px);max-width:40em;opacity:.9}
+.center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.3cqh;z-index:2;padding:0 4cqw 2cqh}
+h1{font-size:clamp(28px,7cqw,120px);line-height:.92;font-weight:800;background:linear-gradient(90deg,var(--yellow),var(--coral),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 0 #0006)}
+h2{font-size:clamp(14px,2.8cqw,46px);color:var(--pink);letter-spacing:.2em;font-weight:800}
+.sub{font-size:clamp(11px,1.7cqw,28px);max-width:40em;opacity:.9}
 .game{flex:1;display:grid;grid-template-columns:minmax(220px,36%) 1fr;gap:2cqw;padding:0 2cqw;min-height:0;z-index:2}
 .bombcol{display:flex;align-items:center;justify-content:center;min-height:0}
 .bombcol svg{height:100%;max-height:62cqh;width:100%}
@@ -232,13 +232,13 @@ function App(){
   let body;
   if(scr==="start")body=html`<div className="top"><div/>${tools}</div>
     <div className="center"><h1>PASS THE<br/>BALLOON</h1><h2>ASEAN CULTURE CHALLENGE</h2>
-    <div style=${{height:"36cqh",width:"36cqh"}}><${Bomb} f=${1} mode="idle"/></div>
+    <div style=${{height:"29cqh",width:"29cqh"}}><${Bomb} f=${1} mode="idle"/></div>
     <p className="sub">Pass the balloon, answer the question, and don't let the bomb explode!</p>
     <div style=${{display:"flex",gap:14,flexWrap:"wrap",justifyContent:"center"}}><button className="btn go big" onClick=${start}>▶ START GAME</button>
-    <button className="btn ghost big" style=${{fontSize:"clamp(9px,1.8cqw,26px)"}} onClick=${()=>setScr("edit")}>✏️ Edit questions</button></div></div>`;
+    <button className="btn ghost big" style=${{fontSize:"clamp(11px,1.6cqw,24px)"}} onClick=${()=>setScr("edit")}>✏️ Edit questions</button></div></div>`;
   else if(scr==="edit")body=html`<${Editor} qs=${qs} setQs=${setQs} done=${()=>setScr("start")}/>`;
   else if(scr==="end")body=html`<${Rain} items=${["🎉","🍬","🎊","🍭","⭐","🎈"]} n=70/>
-    <div className="center"><div style=${{fontSize:"clamp(38px,16cqh,170px)"}}>🏆🍬🎈</div><h1>CONGRATULATIONS!</h1>
+    <div className="center"><div style=${{fontSize:"clamp(40px,12cqh,130px)"}}>🏆🍬🎈</div><h1>CONGRATULATIONS!</h1>
     <h2 style=${{letterSpacing:".08em"}}>YOU SURVIVED THE ASEAN CULTURE CHALLENGE!</h2>
     <p className="sub">Total candies earned: ${candy} 🍬</p>
     <button className="btn go big" onClick=${start}>↻ REPLAY</button></div>`;
